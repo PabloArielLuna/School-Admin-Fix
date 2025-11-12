@@ -44,10 +44,27 @@ const findAllStudents = async (payload) => {
 }
 
 const addOrUpdateStudent = async (payload) => {
-    const query = "SELECT * FROM student_add_update($1)";
-    const queryParams = [payload];
-    const { rows } = await processDBRequest({ query, queryParams });
-    return rows[0];
+    try {
+        // 👇 AÑADE ESTA LÍNEA AQUÍ
+        console.log("### PAYLOAD ENVIADO A LA BD ###", JSON.stringify(payload, null, 2));
+
+        const query = "SELECT * FROM student_add_update($1)";
+        const queryParams = [payload];
+
+        // La línea de abajo es la que está fallando
+        const { rows } = await processDBRequest({ query, queryParams });
+
+        return rows[0];
+
+    } catch (error) {
+        // ---
+        // ¡ESTO ES LO QUE QUEREMOS VER!
+        // ---
+        console.error("### ERROR REAL DE BD (REPOSITORIO) ###", error);
+
+        // Lanzamos el error de nuevo para que el servicio sepa que falló
+        throw error;
+    }
 }
 
 const findStudentDetail = async (id) => {

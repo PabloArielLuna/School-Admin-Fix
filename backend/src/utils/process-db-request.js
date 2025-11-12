@@ -7,7 +7,11 @@ const processDBRequest = async ({ query, queryParams }) => {
         const result = await db.query(query, queryParams);
         return result;
     } catch (error) {
-        console.log(error);
+        // ---
+        // 👇 CAMBIO: Hacemos que el log sea imposible de ignorar
+        console.error("### ¡¡¡EL ERROR REAL DE POSTGRESQL ESTÁ AQUÍ!!! ###", error);
+        // ---
+
         // console.error(error.message); //save this error log in db
         throw new ApiError(500, ERROR_MESSAGES.DATABASE_ERROR);
     }

@@ -86,7 +86,7 @@ export const NoticeForm: React.FC<Props> = ({
         sx={{ marginTop: '20px' }}
       />
       <TextField
-        {...register('content')}
+        {...register('description')}
         error={Boolean(errors.description)}
         helperText={errors.description?.message}
         type='text'
@@ -98,6 +98,7 @@ export const NoticeForm: React.FC<Props> = ({
         fullWidth
         sx={{ marginTop: '30px' }}
       />
+
       <FormControl
         sx={{ marginTop: '30px', minWidth: { xs: '100%', md: '350px' } }}
         size='small'

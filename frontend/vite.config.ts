@@ -13,8 +13,19 @@ export default ({ mode }: { mode: string }) => {
         '@': path.resolve(__dirname, 'src')
       }
     },
+    
+    // 👇 TU BLOQUE 'SERVER' MODIFICADO
     server: {
-      open: '/app'
+      open: '/app',
+      
+      // AÑADE ESTO:
+      proxy: {
+        '/api': {
+          target: 'http://localhost:5007', // La dirección de tu backend
+          changeOrigin: true,
+        }
+      }
+      // FIN DE LO AÑADIDO
     }
   });
 };
