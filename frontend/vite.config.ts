@@ -21,7 +21,7 @@ export default ({ mode }: { mode: string }) => {
       // AÑADE ESTO:
       proxy: {
         '/api': {
-          target: 'http://localhost:5007', // La dirección de tu backend
+          target: 'http://localhost:5007', // La dirección del backend
           changeOrigin: true,
         }
       }
